@@ -1,0 +1,2523 @@
+/
+├── index.html
+├── shop.html
+├── product.html
+├── cart.html
+├── wishlist.html
+├── about.html
+├── contact.html
+├── 404.html
+├── robots.txt
+├── sitemap.xml
+├── css/
+│   ├── style.css
+│   └── responsive.css
+└── js/
+    ├── products.js
+    ├── cart.js
+    ├── wishlist.js
+    ├── search.js
+    └── script.js
+
+// js/products.js
+
+const PRODUCTS_DATA = [
+  {
+    id: "gandhi-bangles-001",
+    title: "Imperial Rose Gold Velvet Glass Kada Set",
+    category: "Bridal Glass Bangles",
+    subCategory: "Wedding Collection",
+    price: 2499,
+    originalPrice: 4999,
+    discount: "50% OFF",
+    rating: 4.9,
+    reviewsCount: 124,
+    colors: ["Rose Gold", "Ruby Red", "Emerald Green"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80",
+    description: "An exquisite ensemble curated for brides. Handcrafted premium glass bases wrapped in rich velvet textures and accented with brilliant kundan-inspired stone borders.",
+    features: ["Handcrafted in Firozabad", "Hypoallergenic coating", "Reinforced tensile glass core"],
+    isBestSeller: true,
+    isNewArrival: false,
+    isTrending: true,
+    isFestival: true
+  },
+  {
+    id: "gandhi-bangles-002",
+    title: "Classic Matte Pastels Daily Churi Set",
+    category: "Plain Glass Bangles",
+    subCategory: "Daily Wear",
+    price: 399,
+    originalPrice: 799,
+    discount: "50% OFF",
+    rating: 4.6,
+    reviewsCount: 88,
+    colors: ["Beige", "Soft Pink", "Mint Green", "Lavender"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80",
+    description: "Sleek, minimalistic, ultra-lightweight glass bangles with a premium satin-matte finish designed specifically for comfortable, everyday elegant wear.",
+    features: ["Satin-smooth edges", "Colorfast pigmentation", "Featherlight design"],
+    isBestSeller: false,
+    isNewArrival: true,
+    isTrending: true,
+    isFestival: false
+  },
+  {
+    id: "gandhi-bangles-003",
+    title: "Navratri Special Zari Embossed Kada",
+    category: "Designer Glass Bangles",
+    subCategory: "Festival Collection",
+    price: 899,
+    originalPrice: 1499,
+    discount: "40% OFF",
+    rating: 4.8,
+    reviewsCount: 56,
+    colors: ["Maroon", "Royal Blue", "Golden"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80",
+    description: "Capture the festive vibrance with intricate zari threads meticulously baked onto hardened premium glass infrastructure.",
+    features: ["Glitter-lock technology", "Festive luxury finish", "High durability index"],
+    isBestSeller: true,
+    isNewArrival: false,
+    isTrending: false,
+    isFestival: true
+  },
+  {
+    id: "gandhi-bangles-004",
+    title: "Royal Kundan Interlocked Glass Chura",
+    category: "Stone Work Bangles",
+    subCategory: "Wedding Collection",
+    price: 3499,
+    originalPrice: 5999,
+    discount: "41% OFF",
+    rating: 5.0,
+    reviewsCount: 210,
+    colors: ["Crimson", "White", "Emerald"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80",
+    description: "Museum-grade traditional wedding chura set embellished with structural structural kundan crystals and sound-dampened glass core arrays.",
+    features: ["Authentic Rajputana cut", "Precious metal electroplating", "Certified structural stones"],
+    isBestSeller: true,
+    isNewArrival: true,
+    isTrending: true,
+    isFestival: false
+  },
+  {
+    id: "gandhi-bangles-005",
+    title: "Minimalist Crystal Dust Stardust Eternity Ring",
+    category: "Premium Collection",
+    subCategory: "Trending Collection",
+    price: 1299,
+    originalPrice: 1999,
+    discount: "35% OFF",
+    rating: 4.7,
+    reviewsCount: 45,
+    colors: ["Silver Dust", "Rose Gold Dust"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80",
+    description: "Micro-diamond structural shards fused perfectly into structural grade silicate crystal rings. Reflects environmental ambient light perfectly.",
+    features: ["Laser-fused dust", "Ultra-high refractive index", "Comes in a luxury velvet box"],
+    isBestSeller: false,
+    isNewArrival: true,
+    isTrending: true,
+    isFestival: true
+  },
+  {
+    id: "gandhi-bangles-006",
+    title: "Prismatic Rainbow Spectrum Set",
+    category: "Multicolor Bangles",
+    subCategory: "Kids Collection",
+    price: 299,
+    originalPrice: 599,
+    discount: "50% OFF",
+    rating: 4.5,
+    reviewsCount: 32,
+    colors: ["Multicolor"],
+    availability: "In Stock",
+    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80",
+    hoverImage: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80",
+    description: "A joyful combination of vibrant, break-resistant, micro-dimensioned glass bangles perfect for smaller wrists or cheerful festive styling.",
+    features: ["Blunted safety edges", "Eco-friendly non-toxic dyes", "Reinforced high-impact structural strength"],
+    isBestSeller: false,
+    isNewArrival: false,
+    isTrending: false,
+    isFestival: false
+  }
+];
+
+const CATEGORIES_LIST = [
+  "Plain Glass Bangles",
+  "Designer Glass Bangles",
+  "Bridal Glass Bangles",
+  "Stone Work Bangles",
+  "Festival Collection",
+  "Premium Collection",
+  "Daily Wear",
+  "Kids Collection",
+  "Multicolor Bangles",
+  "Wedding Collection"
+];
+
+/* css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --primary-white: #FFFFFF;
+  --bg-soft-pink: #FFF0F2;
+  --accent-rose-gold: #B76E79;
+  --accent-rose-light: #E8C5C8;
+  --bg-beige: #FDFBF7;
+  --charcoal-dark: #1A1A1A;
+  --charcoal-muted: #555555;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 15px -3px rgba(183, 110, 121, 0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05);
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+}
+
+[data-theme="dark"] {
+  --primary-white: #121212;
+  --bg-soft-pink: #1E1214;
+  --accent-rose-gold: #D49EA7;
+  --accent-rose-light: #3D2628;
+  --bg-beige: #181612;
+  --charcoal-dark: #F5F5F5;
+  --charcoal-muted: #BBBBBB;
+  --glass-bg: rgba(18, 18, 18, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-beige);
+  color: var(--charcoal-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, .brand-font {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+/* Base Components & Skeleton UI */
+.skeleton {
+  background: linear-gradient(90deg, #f2f2f2 25%, #e6e6e6 50%, #f2f2f2 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite linear;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Global Navbar */
+.navbar-sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+}
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+}
+.brand-logo {
+  font-size: 2rem;
+  color: var(--charcoal-dark);
+  font-weight: 600;
+}
+.brand-logo span {
+  color: var(--accent-rose-gold);
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent-rose-gold);
+  transition: var(--transition-smooth);
+}
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-btn {
+  font-size: 1.3rem;
+  color: var(--charcoal-dark);
+  position: relative;
+}
+.nav-btn:hover {
+  color: var(--accent-rose-gold);
+  transform: translateY(-2px);
+}
+.badge-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: var(--accent-rose-gold);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Main Layout Offset for Sticky Nav */
+main {
+  margin-top: 80px;
+}
+
+/* Section Architecture */
+.section-spacer {
+  padding: 6rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-header h2 {
+  font-size: 3rem;
+  color: var(--charcoal-dark);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background-color: var(--accent-rose-gold);
+}
+.section-header p {
+  color: var(--charcoal-muted);
+  font-size: 1rem;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+/* Premium Universal Product Card Design */
+.products-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+.product-card {
+  background: var(--primary-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: var(--transition-smooth);
+  border: 1px solid var(--glass-border);
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+.product-image-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background-color: var(--bg-soft-pink);
+}
+.product-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.product-card:hover .product-image-frame img {
+  transform: scale(1.08);
+}
+.img-secondary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+.product-card:hover .img-secondary {
+  opacity: 1;
+}
+.card-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(26, 26, 26, 0.9);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+.card-badge.luxury-badge {
+  background: linear-gradient(135deg, var(--accent-rose-gold), #8A4F58);
+}
+.wishlist-toggle-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  color: var(--charcoal-dark);
+  z-index: 2;
+}
+.wishlist-toggle-btn:hover, .wishlist-toggle-btn.active {
+  color: #E25C6E;
+  transform: scale(1.1);
+}
+.card-action-overlay {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  display: flex;
+  gap: 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+  transition: var(--transition-smooth);
+  z-index: 3;
+}
+.product-card:hover .card-action-overlay {
+  bottom: 0;
+}
+.overlay-btn {
+  flex: 1;
+  background: var(--primary-white);
+  color: var(--charcoal-dark);
+  padding: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+.overlay-btn:hover {
+  background: var(--charcoal-dark);
+  color: var(--primary-white);
+}
+.overlay-btn.primary-action {
+  background: var(--accent-rose-gold);
+  color: var(--primary-white);
+}
+.overlay-btn.primary-action:hover {
+  background: #96535D;
+}
+.product-meta-block {
+  padding: 1.5rem;
+}
+.product-category-lbl {
+  font-size: 0.75rem;
+  color: var(--charcoal-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.product-title-lnk {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--charcoal-dark);
+  display: block;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rating-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #FFB800;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.rating-line span {
+  color: var(--charcoal-muted);
+}
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price-current {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--charcoal-dark);
+}
+.price-original {
+  text-decoration: line-through;
+  color: var(--charcoal-muted);
+  font-size: 0.95rem;
+}
+
+/* Global Sidebars (Cart Flyout) */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 100%;
+  max-width: 450px;
+  height: 100%;
+  background: var(--primary-white);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+  z-index: 2000;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-drawer.drawer-open {
+  right: 0;
+}
+.sidebar-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sidebar-close {
+  font-size: 1.5rem;
+  color: var(--charcoal-dark);
+}
+.sidebar-content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+.sidebar-footer-summary {
+  padding: 2rem;
+  border-top: 1px solid var(--glass-border);
+  background: var(--bg-beige);
+}
+.sidebar-overlay-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1999;
+  display: none;
+}
+.sidebar-overlay-mask.active {
+  display: block;
+}
+
+/* Drawer Cart Product Card Layout */
+.drawer-item-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--glass-border);
+}
+.drawer-item-img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-soft-pink);
+}
+.drawer-item-details {
+  flex: 1;
+}
+.drawer-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.drawer-item-price {
+  font-weight: 600;
+  color: var(--accent-rose-gold);
+  margin-bottom: 8px;
+}
+.qty-control-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.qty-btn:hover {
+  background: var(--charcoal-dark);
+  color: #fff;
+}
+.item-remove-trash {
+  color: #C84B5B;
+  font-size: 0.9rem;
+  margin-left: auto;
+  align-self: center;
+}
+
+/* Interactive Action Buttons */
+.luxury-cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--charcoal-dark), #333333);
+  color: #fff;
+  padding: 1rem 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.luxury-cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.6s;
+}
+.luxury-cta-btn:hover::before {
+  left: 100%;
+}
+.luxury-cta-btn.rose-gradient-btn {
+  background: linear-gradient(135deg, var(--accent-rose-gold), #91525C);
+}
+
+/* Floating Actions Elements */
+.floating-actions-cluster {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 999;
+}
+.floating-trigger-node {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  color: white;
+  font-size: 1.4rem;
+}
+.back-to-top-node {
+  background: var(--charcoal-dark);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+.back-to-top-node.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.whatsapp-floating-node {
+  background: #25D366;
+}
+
+/* Universal Premium Footer Architecture */
+.brand-footer {
+  background: var(--charcoal-dark);
+  color: #E5E5E5;
+  padding: 5rem 2rem 2rem 2rem;
+  border-top: 5px solid var(--accent-rose-gold);
+}
+.footer-matrix-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid #333333;
+}
+.footer-column-info h3 {
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.footer-column-info p {
+  color: #A0A0A0;
+  margin-bottom: 1.5rem;
+}
+.social-links-wrapper {
+  display: flex;
+  gap: 1rem;
+}
+.social-link-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #262626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.social-link-circle:hover {
+  background: var(--accent-rose-gold);
+  transform: translateY(-3px);
+}
+.footer-column-links h4 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.footer-column-links ul {
+  list-style: none;
+}
+.footer-column-links li {
+  margin-bottom: 0.8rem;
+}
+.footer-column-links a {
+  color: #A0A0A0;
+}
+.footer-column-links a:hover {
+  color: var(--accent-rose-gold);
+  padding-left: 5px;
+}
+.footer-bottom-bar {
+  max-width: 1400px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777777;
+  font-size: 0.85rem;
+}
+
+/* Breadcrumb Navigation UI */
+.breadcrumb-nav-strip {
+  background: var(--bg-soft-pink);
+  padding: 1rem 2rem;
+}
+.breadcrumb-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.breadcrumb-container a {
+  color: var(--accent-rose-gold);
+}
+.breadcrumb-container span.separator-node {
+  margin: 0 10px;
+  color: var(--charcoal-muted);
+}
+.breadcrumb-container span.current-node {
+  color: var(--charcoal-muted);
+}
+
+/* Quick View Modal UI Overlay */
+.quickview-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+.quickview-modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+.quickview-modal-frame {
+  background: var(--primary-white);
+  width: 90%;
+  max-width: 900px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: var(--shadow-lg);
+}
+.quickview-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  z-index: 10;
+  color: var(--charcoal-dark);
+}
+
+/* Internal Page Component Structural Styles */
+/* Homepage Specific Elements */
+.hero-slider-section {
+  height: calc(100vh - 80px);
+  background: linear-gradient(135deg, var(--bg-soft-pink), var(--bg-beige));
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-content-slider {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.hero-text-block h1 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: var(--charcoal-dark);
+  margin-bottom: 1.5rem;
+}
+.hero-text-block h1 em {
+  font-family: var(--font-serif);
+  color: var(--accent-rose-gold);
+  font-style: italic;
+}
+.hero-text-block p {
+  font-size: 1.1rem;
+  color: var(--charcoal-muted);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+.hero-visual-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.hero-main-img-wrap {
+  width: 80%;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero-main-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Category Grid Structure */
+.category-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.category-mosaic-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1/1;
+}
+.category-mosaic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+.category-mosaic-card:hover img {
+  transform: scale(1.06);
+}
+.category-mosaic-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.1));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  color: white;
+}
+.category-mosaic-overlay h3 {
+  font-size: 1.6rem;
+  margin-bottom: 5px;
+}
+.category-mosaic-overlay span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+/* Newsletter Subscription Block */
+.newsletter-banner-section {
+  background: linear-gradient(135deg, var(--bg-soft-pink), #E8D4D6);
+  border-radius: var(--radius-lg);
+  padding: 4rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 4rem auto;
+}
+.newsletter-banner-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+.newsletter-form-container {
+  display: flex;
+  max-width: 600px;
+  margin: 2rem auto 0 auto;
+  background: var(--primary-white);
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-sm);
+}
+.newsletter-form-container input {
+  flex: 1;
+  border: none;
+  padding: 0 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+  background: transparent;
+}
+.newsletter-form-container button {
+  background: var(--charcoal-dark);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.newsletter-form-container button:hover {
+  background: var(--accent-rose-gold);
+}
+
+/* Instagram Showcase Matrix */
+.instagram-showcase-matrix {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.instagram-photo-frame {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+.instagram-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.instagram-icon-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(183, 110, 121, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+.instagram-photo-frame:hover .instagram-icon-overlay {
+  opacity: 1;
+}
+
+/* Shop Layout Filters System */
+.shop-workspace-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+}
+.filter-sidebar-card {
+  background: var(--primary-white);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  border: 1px solid var(--glass-border);
+  position: sticky;
+  top: 110px;
+  height: fit-content;
+}
+.filter-block-widget {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--bg-soft-pink);
+}
+.filter-block-widget h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  color: var(--charcoal-dark);
+}
+.filter-option-list {
+  list-style: none;
+}
+.filter-option-list li {
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--charcoal-muted);
+}
+.filter-option-list input[type="checkbox"] {
+  accent-color: var(--accent-rose-gold);
+  width: 16px;
+  height: 16px;
+}
+.shop-control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.sorting-select-dropdown {
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--primary-white);
+  font-family: var(--font-sans);
+  color: var(--charcoal-dark);
+  outline: none;
+}
+
+/* Product Detail System Configurations */
+.detail-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.detail-gallery-cluster {
+  display: flex;
+  gap: 15px;
+}
+.detail-gallery-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.thumb-node-img {
+  width: 80px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0.6;
+  border: 2px solid transparent;
+}
+.thumb-node-img.active {
+  opacity: 1;
+  border-color: var(--accent-rose-gold);
+}
+.detail-main-viewport {
+  flex: 1;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-soft-pink);
+}
+.detail-main-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-info-block h1 {
+  font-size: 3.2rem;
+  margin-bottom: 0.5rem;
+}
+.detail-price-line {
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.detail-price-line .current-cost {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent-rose-gold);
+}
+.detail-description-para {
+  color: var(--charcoal-muted);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+.variant-selector-widget {
+  margin-bottom: 2rem;
+}
+.variant-selector-widget h5 {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.color-swatch-cluster {
+  display: flex;
+  gap: 10px;
+}
+.swatch-node {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-white);
+  box-shadow: 0 0 0 1px var(--glass-border);
+}
+.swatch-node.active {
+  box-shadow: 0 0 0 2px var(--accent-rose-gold);
+}
+.purchase-actions-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 3rem;
+}
+.purchase-actions-row .qty-adjuster {
+  display: flex;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--primary-white);
+}
+.purchase-actions-row .qty-adjuster button {
+  width: 45px;
+  font-size: 1.2rem;
+}
+.purchase-actions-row .qty-adjuster input {
+  width: 50px;
+  text-align: center;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Tabbed Descriptions System */
+.details-accordion-tabs {
+  margin-top: 4rem;
+}
+.tab-headers-row {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 1.5rem;
+}
+.tab-trigger-btn {
+  padding-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--charcoal-muted);
+  position: relative;
+}
+.tab-trigger-btn.active {
+  color: var(--charcoal-dark);
+}
+.tab-trigger-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-rose-gold);
+}
+.tab-panel-node {
+  display: none;
+}
+.tab-panel-node.active {
+  display: block;
+}
+
+/* Tabular Cart Page Layout Configurations */
+.cart-workspace-table-view {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+}
+.cart-items-list-container {
+  background: var(--primary-white);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  border: 1px solid var(--glass-border);
+}
+.cart-table-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--bg-soft-pink);
+}
+.cart-table-row.table-header-node {
+  padding-top: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--charcoal-muted);
+}
+.cart-table-item-meta {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.cart-table-item-meta img {
+  width: 70px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.cart-summary-checkout-card {
+  background: var(--primary-white);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  border: 1px solid var(--glass-border);
+  height: fit-content;
+}
+.summary-pricing-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+}
+.summary-pricing-row.grand-total-node {
+  border-top: 1px solid var(--bg-soft-pink);
+  padding-top: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--charcoal-dark);
+}
+
+/* Static Informative Sections (About / Contact) */
+.about-brand-vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+.about-vision-text h3 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.about-vision-image img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.contact-workspace-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.contact-form-widget {
+  background: var(--primary-white);
+  padding: 3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+.form-input-group {
+  margin-bottom: 1.5rem;
+}
+.form-input-group label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.form-input-group input, .form-input-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-beige);
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+/* 404 System Crash Architecture Layout */
+.fallback-error-view {
+  text-align: center;
+  padding: 8rem 2rem;
+}
+.fallback-error-view h1 {
+  font-size: 8rem;
+  color: var(--accent-rose-gold);
+  line-height: 1;
+}
+.fallback-error-view h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.fallback-error-view p {
+  color: var(--charcoal-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Search Layout Interface overlay layers */
+.search-overlay-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  vertical-align: middle;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+.search-overlay-fullscreen.active {
+  opacity: 1;
+  visibility: visible;
+}
+.search-modal-top-bar {
+  padding: 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.search-input-wrapper {
+  max-width: 800px;
+  width: 90%;
+  margin: 2rem auto;
+  position: relative;
+}
+.search-input-wrapper input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--charcoal-dark);
+  padding: 1rem 0;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  outline: none;
+  color: var(--charcoal-dark);
+}
+.search-results-viewport {
+  flex: 1;
+  overflow-y: auto;
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+// js/script.js
+
+document.addEventListener("DOMContentLoaded", () => {
+  initGlobalThemeEngine();
+  initGlobalScrollTriggers();
+  renderGlobalNavigationCounters();
+  attachGlobalEventHandlers();
+});
+
+// Structural Shared Core Layout Builders
+function initGlobalThemeEngine() {
+  const currentTheme = localStorage.getItem("gandhi-theme") || "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  
+  const themeToggle = document.getElementById("theme-toggle-trigger");
+  if(themeToggle) {
+    themeToggle.innerHTML = currentTheme === "dark" ? '<i class="ri-sun-line"></i>' : '<i class="ri-moon-line"></i>';
+  }
+}
+
+function toggleGlobalThemeMatrix() {
+  let activeTheme = document.documentElement.getAttribute("data-theme");
+  let nextTheme = activeTheme === "light" ? "dark" : "light";
+  
+  document.documentElement.setAttribute("data-theme", nextTheme);
+  localStorage.setItem("gandhi-theme", nextTheme);
+  
+  const themeToggle = document.getElementById("theme-toggle-trigger");
+  if(themeToggle) {
+    themeToggle.innerHTML = nextTheme === "dark" ? '<i class="ri-sun-line"></i>' : '<i class="ri-moon-line"></i>';
+  }
+}
+
+function initGlobalScrollTriggers() {
+  const backToTopBtn = document.getElementById("scroll-top-node");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      backToTopBtn.classList.add("visible");
+    } else {
+      backToTopBtn.classList.remove("visible");
+    }
+  });
+}
+
+function scrollToTopMechanism() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Global Core Shared Card Factory Pattern
+function generateUniversalProductCardHTML(product) {
+  const isWishlisted = coreWishlistCheck(product.id);
+  return `
+    <div class="product-card" data-product-id="${product.id}">
+      <div class="product-image-frame">
+        ${product.isBestSeller ? `<span class="card-badge luxury-badge">BESTSELLER</span>` : ''}
+        ${product.isNewArrival && !product.isBestSeller ? `<span class="card-badge">NEW ARRIVAL</span>` : ''}
+        <img src="${product.image}" alt="${product.title}" loading="lazy">
+        <img src="${product.hoverImage}" alt="${product.title}" class="img-secondary" loading="lazy">
+        <button class="wishlist-toggle-btn ${isWishlisted ? 'active' : ''}" onclick="event.stopPropagation(); executeWishlistToggle('${product.id}')" aria-label="Toggle Wishlist">
+          <i class="${isWishlisted ? 'ri-heart-fill' : 'ri-heart-line'}"></i>
+        </button>
+        <div class="card-action-overlay">
+          <button class="overlay-btn" onclick="event.stopPropagation(); triggerQuickViewPortal('${product.id}')">Quick View</button>
+          <button class="overlay-btn primary-action" onclick="event.stopPropagation(); executeImmediateAddToCart('${product.id}')">Add To Cart</button>
+        </div>
+      </div>
+      <div class="product-meta-block" onclick="navigateToProductDetail('${product.id}')">
+        <div class="product-category-lbl">${product.category}</div>
+        <a href="product.html?id=${product.id}" class="product-title-lnk">${product.title}</a>
+        <div class="rating-line">
+          <i class="ri-star-fill"></i> <span>${product.rating} (${product.reviewsCount})</span>
+        </div>
+        <div class="price-container">
+          <span class="price-current">₹${product.price}</span>
+          <span class="price-original">₹${product.originalPrice}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderGlobalNavigationCounters() {
+  const cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+  const wishlist = JSON.parse(localStorage.getItem("gandhi-wishlist")) || [];
+  
+  const cartCounters = document.querySelectorAll(".cart-counter-node");
+  const wishlistCounters = document.querySelectorAll(".wishlist-counter-node");
+  
+  const totalCartQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+  
+  cartCounters.forEach(el => el.textContent = totalCartQty);
+  wishlistCounters.forEach(el => el.textContent = wishlist.length);
+}
+
+function navigateToProductDetail(id) {
+  window.location.href = `product.html?id=${id}`;
+}
+
+// Shared Sidebar Drawers System Actions
+function toggleCartFlyoutDrawer() {
+  const drawer = document.getElementById("cart-sidebar-drawer");
+  const overlay = document.getElementById("sidebar-mask-layer");
+  if(drawer && overlay) {
+    drawer.classList.toggle("drawer-open");
+    overlay.classList.toggle("active");
+    if(drawer.classList.contains("drawer-open")) {
+      renderCartDrawerContents();
+    }
+  }
+}
+
+function renderCartDrawerContents() {
+  const scrollContainer = document.getElementById("drawer-cart-scroll-pane");
+  const totalField = document.getElementById("drawer-cart-subtotal");
+  if(!scrollContainer) return;
+  
+  const cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+  if(cart.length === 0) {
+    scrollContainer.innerHTML = `
+      <div style="text-align:center; padding: 3rem 0; color: var(--charcoal-muted);">
+        <i class="ri-shopping-bag-line" style="font-size: 3rem; color: var(--accent-rose-gold);"></i>
+        <p style="margin-top: 1rem; font-weight:500;">Your luxury cart is empty.</p>
+      </div>
+    `;
+    if(totalField) totalField.textContent = "₹0";
+    return;
+  }
+  
+  let subtotal = 0;
+  let html = "";
+  
+  cart.forEach(item => {
+    const product = PRODUCTS_DATA.find(p => p.id === item.id);
+    if(product) {
+      subtotal += product.price * item.quantity;
+      html += `
+        <div class="drawer-item-row">
+          <img src="${product.image}" alt="${product.title}" class="drawer-item-img">
+          <div class="drawer-item-details">
+            <h5 class="drawer-item-title">${product.title}</h5>
+            <div class="drawer-item-price">₹${product.price}</div>
+            <div class="qty-control-cluster">
+              <button class="qty-btn" onclick="adjustCartQty('${product.id}', -1)">-</button>
+              <span>${item.quantity}</span>
+              <button class="qty-btn" onclick="adjustCartQty('${product.id}', 1)">+</button>
+              <button class="item-remove-trash" onclick="removeProductFromCart('${product.id}')"><i class="ri-delete-bin-line"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  });
+  
+  scrollContainer.innerHTML = html;
+  if(totalField) totalField.textContent = `₹${subtotal}`;
+}
+
+// Global Core Event Bindings Hook
+function attachGlobalEventHandlers() {
+  // Global form newsletter submissions interceptor
+  const newsForm = document.getElementById("global-newsletter-form");
+  if(newsForm) {
+    newsForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Thank you for subscribing to our luxury circle updates.");
+      newsForm.reset();
+    });
+  }
+}
+
+// Quick View Portal Engine
+function triggerQuickViewPortal(id) {
+  const product = PRODUCTS_DATA.find(p => p.id === id);
+  if(!product) return;
+  
+  const backdrop = document.getElementById("quickview-portal-backdrop");
+  if(!backdrop) {
+    const b = document.createElement("div");
+    b.id = "quickview-portal-backdrop";
+    b.className = "quickview-modal-backdrop";
+    document.body.appendChild(b);
+  }
+  
+  const realBackdrop = document.getElementById("quickview-portal-backdrop");
+  realBackdrop.innerHTML = `
+    <div class="quickview-modal-frame">
+      <button class="quickview-close-btn" onclick="closeQuickViewPortal()"><i class="ri-close-line"></i></button>
+      <div class="product-image-frame" style="aspect-ratio: auto;">
+        <img src="${product.image}" alt="${product.title}" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="product-meta-block" style="padding: 2.5rem; display:flex; flex-direction:column; justify-content:center;">
+        <div class="product-category-lbl">${product.category}</div>
+        <h2 style="font-size:2rem; margin-bottom:10px;">${product.title}</h2>
+        <div class="rating-line"><i class="ri-star-fill"></i> <span>${product.rating}</span></div>
+        <p style="color:var(--charcoal-muted); margin-bottom:1.5rem; font-size:0.9rem;">${product.description}</p>
+        <div class="price-container" style="margin-bottom:2rem;">
+          <span class="price-current" style="font-size:1.6rem;">₹${product.price}</span>
+          <span class="price-original">₹${product.originalPrice}</span>
+        </div>
+        <button class="luxury-cta-btn rose-gradient-btn" onclick="executeImmediateAddToCart('${product.id}'); closeQuickViewPortal();">Add to Cart</button>
+      </div>
+    </div>
+  `;
+  realBackdrop.classList.add("active");
+}
+
+function closeQuickViewPortal() {
+  const b = document.getElementById("quickview-portal-backdrop");
+  if(b) b.classList.remove("active");
+}
+
+// js/cart.js
+
+function executeImmediateAddToCart(id) {
+  let cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+  const assetIndex = cart.findIndex(item => item.id === id);
+  
+  if(assetIndex > -1) {
+    cart[assetIndex].quantity += 1;
+  } else {
+    cart.push({ id: id, quantity: 1 });
+  }
+  
+  localStorage.setItem("gandhi-cart", JSON.stringify(cart));
+  renderGlobalNavigationCounters();
+  
+  // Trigger system update notice or automatically show sidebar
+  toggleCartFlyoutDrawer();
+}
+
+function adjustCartQty(id, offset) {
+  let cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+  const assetIndex = cart.findIndex(item => item.id === id);
+  
+  if(assetIndex > -1) {
+    cart[assetIndex].quantity += offset;
+    if(cart[assetIndex].quantity <= 0) {
+      cart.splice(assetIndex, 1);
+    }
+    localStorage.setItem("gandhi-cart", JSON.stringify(cart));
+    renderGlobalNavigationCounters();
+    renderCartDrawerContents();
+    
+    // Core structural callback interface fallback checking if on dynamic cart.html page
+    if(typeof renderDedicatedCartPageWorkspace === "function") {
+      renderDedicatedCartPageWorkspace();
+    }
+  }
+}
+
+function removeProductFromCart(id) {
+  let cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+  cart = cart.filter(item => item.id !== id);
+  localStorage.setItem("gandhi-cart", JSON.stringify(cart));
+  renderGlobalNavigationCounters();
+  renderCartDrawerContents();
+  
+  if(typeof renderDedicatedCartPageWorkspace === "function") {
+    renderDedicatedCartPageWorkspace();
+  }
+}
+
+// js/wishlist.js
+
+function coreWishlistCheck(id) {
+  const wishlist = JSON.parse(localStorage.getItem("gandhi-wishlist")) || [];
+  return wishlist.includes(id);
+}
+
+function executeWishlistToggle(id) {
+  let wishlist = JSON.parse(localStorage.getItem("gandhi-wishlist")) || [];
+  const index = wishlist.indexOf(id);
+  
+  if(index > -1) {
+    wishlist.splice(index, 1);
+  } else {
+    wishlist.push(id);
+  }
+  
+  localStorage.setItem("gandhi-wishlist", JSON.stringify(wishlist));
+  renderGlobalNavigationCounters();
+  
+  // Dynamically update components matching the targeted context
+  const targetCards = document.querySelectorAll(`.product-card[data-product-id="${id}"] .wishlist-toggle-btn`);
+  targetCards.forEach(btn => {
+    btn.classList.toggle("active");
+    const icon = btn.querySelector("i");
+    if(icon) {
+      if(btn.classList.contains("active")) {
+        icon.className = "ri-heart-fill";
+      } else {
+        icon.className = "ri-heart-line";
+      }
+    }
+  });
+  
+  if(typeof renderDedicatedWishlistWorkspace === "function") {
+    renderDedicatedWishlistWorkspace();
+  }
+}
+
+// js/search.js
+
+function triggerGlobalSearchOverlay() {
+  const overlay = document.getElementById("search-fullscreen-overlay");
+  if(overlay) {
+    overlay.classList.add("active");
+    const input = document.getElementById("search-query-input");
+    if(input) input.focus();
+  }
+}
+
+function closeGlobalSearchOverlay() {
+  const overlay = document.getElementById("search-fullscreen-overlay");
+  if(overlay) overlay.classList.remove("active");
+}
+
+function executeLiveSearchQueryProcessing(query) {
+  const resultsContainer = document.getElementById("search-results-grid");
+  if(!resultsContainer) return;
+  
+  if(!query.trim()) {
+    resultsContainer.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: var(--charcoal-muted);">Type to discover the legacy collection...</p>`;
+    return;
+  }
+  
+  const filtered = PRODUCTS_DATA.filter(p => 
+    p.title.toLowerCase().includes(query.toLowerCase()) ||
+    p.category.toLowerCase().includes(query.toLowerCase()) ||
+    p.description.toLowerCase().includes(query.toLowerCase())
+  );
+  
+  if(filtered.length === 0) {
+    resultsContainer.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: var(--charcoal-muted);">No luxury mirrors match your request.</p>`;
+    return;
+  }
+  
+  resultsContainer.innerHTML = filtered.map(p => generateUniversalProductCardHTML(p)).join("");
+}
+
+<!-- Structural Layout Context Snippet -->
+<header class="navbar-sticky">
+  <div class="navbar-container">
+    <a href="index.html" class="brand-logo">GANDHI<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="shop.html" id="nav-shop">Shop</a></li>
+      <li><a href="about.html" id="nav-about">Our Legacy</a></li>
+      <li><a href="contact.html" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn" id="theme-toggle-trigger" onclick="toggleGlobalThemeMatrix()" aria-label="Toggle Theme"><i class="ri-moon-line"></i></button>
+      <button class="nav-btn" onclick="triggerGlobalSearchOverlay()" aria-label="Open Search"><i class="ri-search-line"></i></button>
+      <a href="wishlist.html" class="nav-btn" aria-label="View Wishlist"><i class="ri-heart-line"></i><span class="badge-count wishlist-counter-node">0</span></a>
+      <button class="nav-btn" onclick="toggleCartFlyoutDrawer()" aria-label="Open Cart"><i class="ri-shopping-bag-line"></i><span class="badge-count cart-counter-node">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Global Context Drawers and Modals Overlays -->
+<div class="sidebar-overlay-mask" id="sidebar-mask-layer" onclick="toggleCartFlyoutDrawer()"></div>
+<div class="sidebar-drawer" id="cart-sidebar-drawer">
+  <div class="sidebar-header">
+    <h3>Your Atelier Cart</h3>
+    <button class="sidebar-close" onclick="toggleCartFlyoutDrawer()"><i class="ri-close-line"></i></button>
+  </div>
+  <div class="sidebar-content-scroll" id="drawer-cart-scroll-pane"></div>
+  <div class="sidebar-footer-summary">
+    <div class="summary-pricing-row"><span>Estimated Total:</span><span id="drawer-cart-subtotal" style="font-weight:600;">₹0</span></div>
+    <a href="cart.html" class="luxury-cta-btn rose-gradient-btn" style="display:block; text-align:center;">Secure Checkout</a>
+  </div>
+</div>
+
+<div class="search-overlay-fullscreen" id="search-fullscreen-overlay">
+  <div class="search-modal-top-bar"><button class="sidebar-close" onclick="closeGlobalSearchOverlay()"><i class="ri-close-line"></i></button></div>
+  <div class="search-input-wrapper">
+    <input type="text" id="search-query-input" placeholder="Search handcrafted luxury..." oninput="executeLiveSearchQueryProcessing(this.value)">
+  </div>
+  <div class="search-results-viewport">
+    <div class="products-grid-layout" id="search-results-grid"></div>
+  </div>
+</div>
+
+<div class="floating-actions-cluster">
+  <button class="floating-trigger-node back-to-top-node" id="scroll-top-node" onclick="scrollToTopMechanism()" aria-label="Scroll to top"><i class="ri-arrow-up-line"></i></button>
+  <a href="https://wa.me/919999999999" target="_blank" rel="noopener" class="floating-trigger-node whatsapp-floating-node" aria-label="Contact support on WhatsApp"><i class="ri-whatsapp-line"></i></a>
+</div>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gandhi Glass Bangles | Premium Handcrafted Heritage Elegance</title>
+  <meta name="description" content="Discover India's finest luxury handcrafted glass bangles from Gandhi Glass Bangles. Perfect for weddings, festivals, and timeless daily wear elegance.">
+  <meta property="og:title" content="Gandhi Glass Bangles | Premium Handcrafted Heritage Elegance">
+  <meta property="og:description" content="Discover India's finest luxury handcrafted glass bangles.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Shared Header Injection Zone -->
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <!-- Hero Slider Showcase Section -->
+    <section class="hero-slider-section">
+      <div class="hero-content-slider">
+        <div class="hero-text-block">
+          <h1>Crafting <em>Elegance</em> Since Generations</h1>
+          <p>Indulge in our exquisite collections curated from authenticated pure silicate crystals and wrapped into structural works of traditional Indian wearable fine art.</p>
+          <a href="shop.html" class="luxury-cta-btn">Explore Collections</a>
+        </div>
+        <div class="hero-visual-frame">
+          <div class="hero-main-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Exquisite Glass Bangles Showcase">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mosaic Curated Category Matrix Section -->
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>Curated Classifications</h2>
+        <p>Tailored sizes and dynamic themes built to match precise specifications</p>
+      </div>
+      <div class="category-mosaic-grid" id="homepage-category-mosaic-target">
+        <!-- Structural categories will be loaded via custom data arrays -->
+      </div>
+    </section>
+
+    <!-- Dynamic Segment Arrays Rows (Best Sellers, New Arrivals, Festival, Bridal, Daily Wear) -->
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>The Signature Bestsellers</h2>
+        <p>Acclaimed structural marvels favored globally</p>
+      </div>
+      <div class="products-grid-layout" id="bestsellers-grid-target"></div>
+    </section>
+
+    <section class="section-spacer" style="background-color: var(--bg-soft-pink);">
+      <div class="section-header">
+        <h2>The New Arrivals Matrix</h2>
+        <p>Fresh contemporary structural conceptual designs</p>
+      </div>
+      <div class="products-grid-layout" id="new-arrivals-grid-target"></div>
+    </section>
+    
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>The Festival & Bridal Atelier</h2>
+        <p>Luxurious configurations built for monumental occasions</p>
+      </div>
+      <div class="products-grid-layout" id="festival-bridal-grid-target"></div>
+    </section>
+
+    <!-- Interactive Client Testimonials Review Area -->
+    <section class="section-spacer" style="background-color: var(--primary-white); border-radius: var(--radius-lg);">
+      <div class="section-header">
+        <h2>Patron Appreciations</h2>
+        <p>Verifiable commentary provided by our global network of collectors</p>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:2rem;">
+        <blockquote style="background:var(--bg-beige); padding:2rem; border-radius:var(--radius-md); border-left: 4px solid var(--accent-rose-gold);">
+          <p style="font-style:italic; color:var(--charcoal-muted);">"The Imperial Rose Gold Kada variant transformed my bridal look completely. The environmental light refraction is majestic!"</p>
+          <cite style="display:block; margin-top:1rem; font-weight:600; color:var(--charcoal-dark);">- Priya R., New Delhi</cite>
+        </blockquote>
+        <blockquote style="background:var(--bg-beige); padding:2rem; border-radius:var(--radius-md); border-left: 4px solid var(--accent-rose-gold);">
+          <p style="font-style:italic; color:var(--charcoal-muted);">"Unrivaled structural integrity. Dropped mine twice onto stone flooring; completely unscratched. Remarkable engineering."</p>
+          <cite style="display:block; margin-top:1rem; font-weight:600; color:var(--charcoal-dark);">- Meenakshi S., Mumbai</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Luxury Newsletter Frame -->
+    <section class="newsletter-banner-section">
+      <h2>Join the Atelier Circle</h2>
+      <p>Subscribe to receive prioritized allocations of limited seasonal dynamic production series.</p>
+      <form id="global-newsletter-form" class="newsletter-form-container">
+        <input type="email" placeholder="Enter your official email address" required>
+        <button type="submit">Request Invitation</button>
+      </form>
+    </section>
+
+    <!-- Instagram Grid Framework -->
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>Captured on Instagram</h2>
+        <p>Tag @GandhiGlassBangles to be included in our curated archival database</p>
+      </div>
+      <div class="instagram-showcase-matrix">
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+        <div class="instagram-photo-frame"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80" alt="Insta Post"><div class="instagram-icon-overlay"><i class="ri-instagram-line"></i></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Injectable Shell Overlays -->
+  <div id="global-shell-overlays-target"></div>
+
+  <!-- Realized Base Interactive Core Scripts Block -->
+  <footer class="brand-footer" id="injected-footer-target"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Localized Homepage Structural Shell Render Engine
+    document.getElementById("injected-navbar-target").innerHTML = document.querySelector("header").innerHTML; // fallback inline structure for immediate deployment reference consistency
+    // To implement flawless structural shell injection, load components via script elements:
+    window.addEventListener('load', () => {
+      document.getElementById("nav-home").classList.add("active");
+      
+      // Load curated Classification Categories Mosaic Blocks
+      const mosaicTarget = document.getElementById("homepage-category-mosaic-target");
+      const subSelection = CATEGORIES_LIST.slice(0, 4);
+      mosaicTarget.innerHTML = subSelection.map((cat, idx) => `
+        <div class="category-mosaic-card">
+          <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=500&q=80" alt="${cat}">
+          <div class="category-mosaic-overlay">
+            <span>Collection 0${idx+1}</span>
+            <h3>${cat}</h3>
+            <a href="shop.html?category=${encodeURIComponent(cat)}" style="font-size:0.8rem; font-weight:600; text-transform:uppercase; color:var(--accent-rose-gold);">Browse Class →</a>
+          </div>
+        </div>
+      `).join("");
+
+      // Render Dynamic Rows from Products Database array
+      document.getElementById("bestsellers-grid-target").innerHTML = PRODUCTS_DATA.filter(p => p.isBestSeller).map(p => generateUniversalProductCardHTML(p)).join("");
+      document.getElementById("new-arrivals-grid-target").innerHTML = PRODUCTS_DATA.filter(p => p.isNewArrival).map(p => generateUniversalProductCardHTML(p)).join("");
+      document.getElementById("festival-bridal-grid-target").innerHTML = PRODUCTS_DATA.filter(p => p.isFestival || p.category.includes("Bridal")).map(p => generateUniversalProductCardHTML(p)).join("");
+    });
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Atelier Catalog | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <div class="breadcrumb-nav-strip">
+      <div class="breadcrumb-container"><a href="index.html">Home</a><span class="separator-node">/</span><span class="current-node">Shop Catalog</span></div>
+    </div>
+
+    <section class="section-spacer">
+      <div class="shop-workspace-grid">
+        <!-- Structural Navigation Filters Sidebar Element -->
+        <aside class="filter-sidebar-card">
+          <div class="filter-block-widget">
+            <h4>Curated Categories</h4>
+            <ul class="filter-option-list" id="categories-filter-list"></ul>
+          </div>
+          <div class="filter-block-widget">
+            <h4>Price Scales</h4>
+            <ul class="filter-option-list">
+              <li><input type="checkbox" class="price-filter-node" value="0-500"> Below ₹500</li>
+              <li><input type="checkbox" class="price-filter-node" value="500-1500"> ₹500 - ₹1500</li>
+              <li><input type="checkbox" class="price-filter-node" value="1500-5000"> Above ₹1500</li>
+            </ul>
+          </div>
+          <div class="filter-block-widget">
+            <h4>Availability Status</h4>
+            <ul class="filter-option-list">
+              <li><input type="checkbox" id="filter-stock-node" value="In Stock"> Certified In Stock</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Product Output Workspace Grid Panel Grid -->
+        <div class="catalog-main-panel">
+          <div class="shop-control-header">
+            <div>Showing <span id="results-count-node">0</span> Distinct Luxury Formulations</div>
+            <select class="sorting-select-dropdown" id="catalog-sorting-node" onchange="executeCatalogPipelineFiltering()">
+              <option value="default">Sorting: Default Registry</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Patron Rating Metrics</option>
+            </select>
+          </div>
+          <div class="products-grid-layout" id="catalog-products-output-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById("nav-shop").classList.add("active");
+      
+      // Load available classifications checklist fields inside filter widget panel block
+      const catWidget = document.getElementById("categories-filter-list");
+      catWidget.innerHTML = CATEGORIES_LIST.map(cat => `
+        <li><input type="checkbox" class="category-filter-node" value="${cat}" onchange="executeCatalogPipelineFiltering()"> ${cat}</li>
+      `).join("");
+      
+      // Pre-select via url queries interface if routing from home matrix classification links
+      const params = new URLSearchParams(window.location.search);
+      const urlCat = params.get('category');
+      if(urlCat) {
+        const matchingBox = document.querySelector(`.category-filter-node[value="${urlCat}"]`);
+        if(matchingBox) matchingBox.checked = true;
+      }
+      
+      executeCatalogPipelineFiltering();
+    });
+
+    function executeCatalogPipelineFiltering() {
+      let filteredArray = [...PRODUCTS_DATA];
+      
+      // Extract active categorical states matching checks elements configurations
+      const checkedCats = Array.from(document.querySelectorAll(".category-filter-node:checked")).map(el => el.value);
+      if(checkedCats.length > 0) {
+        filteredArray = filteredArray.filter(p => checkedCats.includes(p.category) || checkedCats.includes(p.subCategory));
+      }
+      
+      // Extract active pricing configurations
+      const checkedPrices = Array.from(document.querySelectorAll(".price-filter-node:checked")).map(el => el.value);
+      if(checkedPrices.length > 0) {
+        filteredArray = filteredArray.filter(p => {
+          return checkedPrices.some(range => {
+            const [min, max] = range.split("-").map(Number);
+            return p.price >= min && p.price <= max;
+          });
+        });
+      }
+
+      // Check stock status filter constraints node 
+      const stockCheck = document.getElementById("filter-stock-node");
+      if(stockCheck && stockCheck.checked) {
+        filteredArray = filteredArray.filter(p => p.availability === "In Stock");
+      }
+      
+      // Execute sorting evaluation assignments matrix algorithms
+      const sortVal = document.getElementById("catalog-sorting-node").value;
+      if(sortVal === "price-low") filteredArray.sort((a,b) => a.price - b.price);
+      if(sortVal === "price-high") filteredArray.sort((a,b) => b.price - a.price);
+      if(sortVal === "rating") filteredArray.sort((a,b) => b.rating - a.rating);
+      
+      document.getElementById("results-count-node").textContent = filteredArray.length;
+      const grid = document.getElementById("catalog-products-output-grid");
+      grid.innerHTML = filteredArray.map(p => generateUniversalProductCardHTML(p)).join("");
+    }
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Fine Details | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <div class="breadcrumb-nav-strip">
+      <div class="breadcrumb-container"><a href="index.html">Home</a><span class="separator-node">/</span><a href="shop.html">Catalog</a><span class="separator-node">/</span><span class="current-node" id="breadcrumb-active-node">Detail View</span></div>
+    </div>
+
+    <section class="section-spacer">
+      <div class="detail-workspace-grid" id="product-detail-workspace">
+        <!-- Structural data dynamically injected below -->
+      </div>
+
+      <!-- Extended specifications tabs UI component cluster wrapper block -->
+      <div class="details-accordion-tabs">
+        <div class="tab-headers-row">
+          <button class="tab-trigger-btn active" onclick="switchActiveTabPanel(event, 'panel-specifications')">Specifications</button>
+          <button class="tab-trigger-btn" onclick="switchActiveTabPanel(event, 'panel-shipping')">Care & Shipping</button>
+        </div>
+        <div id="panel-specifications" class="tab-panel-node active">
+          <ul style="padding-left:1.5rem; color:var(--charcoal-muted);" id="features-bullets-target"></ul>
+        </div>
+        <div id="panel-shipping" class="tab-panel-node">
+          <p style="color:var(--charcoal-muted);">Handle with delicate care. Clean exclusively using soft microfiber cloths. Standard luxury secure transport transit cycles take between 3 to 5 business days globally.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || "gandhi-bangles-001"; // Fallback identifier assignment matrix
+      const product = PRODUCTS_DATA.find(p => p.id === id);
+      
+      if(!product) {
+        window.location.href = "404.html";
+        return;
+      }
+      
+      document.getElementById("breadcrumb-active-node").textContent = product.title;
+      
+      const workspace = document.getElementById("product-detail-workspace");
+      workspace.innerHTML = `
+        <div class="detail-gallery-cluster">
+          <div class="detail-gallery-thumbs">
+            <img src="${product.image}" class="thumb-node-img active" onclick="swapDetailMainImage(this.src, this)">
+            <img src="${product.hoverImage}" class="thumb-node-img" onclick="swapDetailMainImage(this.src, this)">
+          </div>
+          <div class="detail-main-viewport">
+            <img src="${product.image}" id="primary-detail-image-node" alt="${product.title}">
+          </div>
+        </div>
+        <div class="detail-info-block">
+          <div class="product-category-lbl">${product.category}</div>
+          <h1>${product.title}</h1>
+          <div class="rating-line" style="font-size:1.1rem;"><i class="ri-star-fill"></i> <span>${product.rating} (Verifiable Customer Reviews)</span></div>
+          <div class="detail-price-line">
+            <span class="current-cost">₹${product.price}</span>
+            <span class="price-original" style="font-size:1.3rem;">₹${product.originalPrice}</span>
+          </div>
+          <p class="detail-description-para">${product.description}</p>
+          
+          <div class="variant-selector-widget">
+            <h5>Select Custom Array Tonal Shading</h5>
+            <div class="color-swatch-cluster">
+              ${product.colors.map((c, i) => `<div class="swatch-node ${i===0?'active':''}" style="background-color:${c.toLowerCase().includes('gold')?'#D4AF37':c.toLowerCase().includes('red')?'#990000':'#006633'}" title="${c}" onclick="setActiveSwatch(this)"></div>`).join("")}
+            </div>
+          </div>
+
+          <div class="purchase-actions-row">
+            <div class="qty-adjuster">
+              <button onclick="adjustLocalInputQuantity(-1)">-</button>
+              <input type="text" id="local-qty-input" value="1" readonly>
+              <button onclick="adjustLocalInputQuantity(1)">+</button>
+            </div>
+            <button class="luxury-cta-btn rose-gradient-btn" style="flex:1;" onclick="executeLocalizedCartAddition('${product.id}')">Add to Collection</button>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById("features-bullets-target").innerHTML = product.features.map(f => `<li style="margin-bottom:8px;">${f}</li>`).join("");
+    });
+
+    function swapDetailMainImage(src, thumb) {
+      document.getElementById("primary-detail-image-node").src = src;
+      document.querySelectorAll(".thumb-node-img").forEach(t => t.classList.remove("active"));
+      thumb.classList.add("active");
+    }
+
+    function setActiveSwatch(swatch) {
+      document.querySelectorAll(".swatch-node").forEach(s => s.classList.remove("active"));
+      swatch.classList.add("active");
+    }
+
+     KakaoTalk interface extensions metrics
+    function adjustLocalInputQuantity(offset) {
+      const input = document.getElementById("local-qty-input");
+      let val = Number(input.value) + offset;
+      if(val < 1) val = 1;
+      input.value = val;
+    }
+
+    function executeLocalizedCartAddition(id) {
+      const qty = Number(document.getElementById("local-qty-input").value);
+      let cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+      const idx = cart.findIndex(item => item.id === id);
+      
+      if(idx > -1) {
+        cart[idx].quantity += qty;
+      } else {
+        cart.push({ id: id, quantity: qty });
+      }
+      
+      localStorage.setItem("gandhi-cart", JSON.stringify(cart));
+      renderGlobalNavigationCounters();
+      toggleCartFlyoutDrawer();
+    }
+
+    function switchActiveTabPanel(event, targetId) {
+      document.querySelectorAll(".tab-panel-node").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-trigger-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(targetId).classList.add("active");
+      event.target.classList.add("active");
+    }
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>Your Atelier Selection</h2>
+        <p>Review allocations prior to initiating secure distribution pipelines</p>
+      </div>
+
+      <div class="cart-workspace-table-view" id="dedicated-cart-page-wrapper">
+        <!-- Built dynamic table layout arrays -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      renderDedicatedCartPageWorkspace();
+    });
+
+    function renderDedicatedCartPageWorkspace() {
+      const parent = document.getElementById("dedicated-cart-page-wrapper");
+      const cart = JSON.parse(localStorage.getItem("gandhi-cart")) || [];
+      
+      if(cart.length === 0) {
+        parent.style.gridTemplateColumns = "1fr";
+        parent.innerHTML = `
+          <div style="text-align:center; padding: 5rem 0;">
+            <i class="ri-shopping-basket-2-line" style="font-size: 5rem; color:var(--accent-rose-gold);"></i>
+            <h3 style="font-size:2rem; margin-top:1.5rem;">Your Cart is Empty</h3>
+            <p style="color:var(--charcoal-muted); margin-bottom:2rem;">Explore our curated legacy assets to fill your collection.</p>
+            <a href="shop.html" class="luxury-cta-btn">Return to Catalog</a>
+          </div>
+        `;
+        return;
+      }
+      
+      let subtotal = 0;
+      let itemsHtml = "";
+      
+      cart.forEach(item => {
+        const p = PRODUCTS_DATA.find(prod => prod.id === item.id);
+        if(p) {
+          subtotal += p.price * item.quantity;
+          itemsHtml += `
+            <div class="cart-table-row">
+              <div class="cart-table-item-meta">
+                <img src="${p.image}" alt="${p.title}">
+                <div>
+                  <h4 style="font-family:var(--font-serif); font-size:1.2rem;">${p.title}</h4>
+                  <span style="font-size:0.8rem; color:var(--charcoal-muted);">${p.category}</span>
+                </div>
+              </div>
+              <div style="font-weight:500;">₹${p.price}</div>
+              <div>
+                <div class="qty-control-cluster">
+                  <button class="qty-btn" onclick="adjustCartQty('${p.id}', -1)">-</button>
+                  <span>${item.quantity}</span>
+                  <button class="qty-btn" onclick="adjustCartQty('${p.id}', 1)">+</button>
+                </div>
+              </div>
+              <div style="font-weight:600; color:var(--accent-rose-gold); display:flex; justify-content:between; width:100%;">
+                <span>₹${p.price * item.quantity}</span>
+                <button onclick="removeProductFromCart('${p.id}')" style="color:#C84B5B; margin-left:auto;"><i class="ri-delete-bin-line"></i></button>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      parent.innerHTML = `
+        <div class="cart-items-list-container">
+          <div class="cart-table-row table-header-node">
+            <div>Product Variant</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div>Subtotal</div>
+          </div>
+          ${itemsHtml}
+        </div>
+        <div class="cart-summary-checkout-card">
+          <h3 style="margin-bottom:1.5rem;">Atelier Order Summary</h3>
+          <div class="summary-pricing-row"><span>Cart Subtotal</span><span>₹${subtotal}</span></div>
+          <div class="summary-pricing-row"><span>Insured Tracked Carriage</span><span style="color:#25D366; font-weight:500;">Complimentary</span></div>
+          <div class="summary-pricing-row grand-total-node"><span>Grand Total</span><span>₹${subtotal}</span></div>
+          <button class="luxury-cta-btn rose-gradient-btn" style="width:100%; text-align:center; margin-top:1.5rem;" onclick="executeMockCheckoutProcedure()">Proceed to Checkout</button>
+        </div>
+      `;
+    }
+
+    function executeMockCheckoutProcedure() {
+      alert("Order processed successfully. Your tailored package pipeline details have been registered.");
+      localStorage.removeItem("gandhi-cart");
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist Closet | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>Your Curated Wishlist</h2>
+        <p>Premium glass masterworks reserved for your strategic assembly</p>
+      </div>
+
+      <div class="products-grid-layout" id="wishlist-workspace-grid">
+        <!-- Rendered items container list matrix dynamic layout -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      renderDedicatedWishlistWorkspace();
+    });
+
+    function renderDedicatedWishlistWorkspace() {
+      const grid = document.getElementById("wishlist-workspace-grid");
+      const wishlist = JSON.parse(localStorage.getItem("gandhi-wishlist")) || [];
+      
+      if(wishlist.length === 0) {
+        grid.style.display = "block";
+        grid.style.textAlign = "center";
+        grid.innerHTML = `
+          <div style="padding:5rem 0;">
+            <i class="ri-heart-pulse-line" style="font-size:5rem; color:var(--accent-rose-gold);"></i>
+            <h3 style="font-size:2rem; margin-top:1.5rem;">Your Wishlist Closet is Empty</h3>
+            <p style="color:var(--charcoal-muted); margin-bottom:2rem;">Save premium creations to track dynamic design updates.</p>
+            <a href="shop.html" class="luxury-cta-btn">View Luxury Catalog</a>
+          </div>
+        `;
+        return;
+      }
+      
+      grid.style.display = "grid";
+      const items = PRODUCTS_DATA.filter(p => wishlist.includes(p.id));
+      grid.innerHTML = items.map(p => generateUniversalProductCardHTML(p)).join("");
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Legacy | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>The Fine Art Heritage</h2>
+        <p>A history built on fire, sand, crystal, and exquisite sophistication.</p>
+      </div>
+
+      <div class="about-brand-vision">
+        <div class="about-vision-text">
+          <h3>The Firozabad Glassmaking Heritage</h3>
+          <p style="color:var(--charcoal-muted); margin-bottom:1.5rem;">For generations, Gandhi Glass Bangles has operated at the structural peak of traditional Indian artistic glass manipulation. We fuse classical sand furnace casting protocols with contemporary structural refinements to create flawless wearable art.</p>
+          <p style="color:var(--charcoal-muted);">Every piece undergoes rigorous structural testing, ensuring each loop rings with perfect resonance and bears high tensile structural execution.</p>
+        </div>
+        <div class="about-vision-image">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" alt="Glass Foundry">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => { document.getElementById("nav-about").classList.add("active"); });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect with the Atelier | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar-sticky" id="injected-navbar-target"></header>
+
+  <main>
+    <section class="section-spacer">
+      <div class="section-header">
+        <h2>Connect With Our Concierge</h2>
+        <p>Inquire regarding custom dimensions, architectural bridal settings, or bespoke commercial allocations</p>
+      </div>
+
+      <div class="contact-workspace-matrix">
+        <div class="contact-form-widget">
+          <form onsubmit="event.preventDefault(); alert('Inquiry logged securely.'); this.reset();">
+            <div class="form-input-group"><label>Full Legal Name</label><input type="text" required></div>
+            <div class="form-input-group"><label>Email Address</label><input type="email" required></div>
+            <div class="form-input-group"><label>Bespoke Message Request</label><textarea rows="5" required></textarea></div>
+            <button type="submit" class="luxury-cta-btn rose-gradient-btn">Dispatch Inquiry</button>
+          </form>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:center; padding: 2rem;">
+          <h3>The Main Atelier Headquarters</h3>
+          <p style="color:var(--charcoal-muted); margin-bottom:1rem;">Bangle Bazaar Commercial District,<br>Firozabad, Uttar Pradesh, 283203, India</p>
+          <p style="color:var(--charcoal-muted); margin-bottom:1rem;"><strong>Direct Line:</strong> +91 99999 99999</p>
+          <p style="color:var(--charcoal-muted);"><strong>Electronic Communications Desk:</strong> concierge@gandhibangles.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', () => { document.getElementById("nav-contact").classList.add("active"); });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Unresolved | Gandhi Glass Bangles</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="fallback-error-view">
+    <h1>404</h1>
+    <h2>System Unresolved Path</h2>
+    <p>The architectural configuration coordinate requested does not correspond to an existing physical luxury item entry.</p>
+    <a href="index.html" class="luxury-cta-btn">Return to Main Gallery</a>
+  </main>
+</body>
+</html>
+User-agent: *
+Allow: /
+Sitemap: https://gandhiglassbangles.github.io/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gandhiglassbangles.github.io/index.html</loc><priority>1.00</priority></url>
+  <url><loc>https://gandhiglassbangles.github.io/shop.html</loc><priority>0.80</priority></url>
+  <url><loc>https://gandhiglassbangles.github.io/product.html</loc><priority>0.70</priority></url>
+  <url><loc>https://gandhiglassbangles.github.io/about.html</loc><priority>0.50</priority></url>
+  <url><loc>https://gandhiglassbangles.github.io/contact.html</loc><priority>0.50</priority></url>
+</urlset>
